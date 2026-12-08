@@ -15,5 +15,10 @@
 	- [*December 2024*](XR/Dec2024.htm)  
 - [other information sources](XR/Somnium_VR1_sources.htm) - [XR / VR Glossary](XR/Glossary)  
 	- [SteamVR, OpenXR & OpenVR](XR/mbucchia.html) - *Matthieu Bucchianeri, Fred Emmott*  
-	![](XR/VR1_Ultimate.jpg)
+	- **Dynamic Foveated Rendering** [via PimaxMagic4All in SteamVR](https://github.com/mbucchia/PimaxMagic4All/wiki)  
+		- [Assetto Corsa VR Tweaks](https://www.overtake.gg/downloads/vr-tweaks.76283/) 
+	- [Assetto Corsa VR Foveated Rendering](https://raptyyy.github.io/vr-guide/#/foveated-rendering)  
+	- [Video: Eye-Tracked Foveated Rendering with OpenComposite and Assetto Corsa](https://www.youtube.com/watch?v=MSgLhewjppc)
+	- [Video: Sim-QVFR: free, open-source quad view foveated rendering for sim racing OpenXR](https://www.youtube.com/watch?v=IrKx3uo_8vA)
 - 20+ people `x` 3 years `=` millions of euros invested
+	![](XR/img/VR1_Ultimate.jpg)
