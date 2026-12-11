@@ -47,7 +47,7 @@ Arduino 2 IDE (which adds debugging) [**was broken for me**](../static/Arduino2/
 
 ### [Arduino USB](../static/ArduinoUSB/index.htm)  
 
-## Audio  
+## [Audio](../static/audio.htm)  
  &nbsp; [**Audio-Technica AT-LP140XP**](../static/AT-LP140XP/) microphonics  
  &nbsp; [**Altec Model 19**](../static/altec/)  
  &nbsp; [Blu-Ray movies on Windows PC](WinBluRay)  
