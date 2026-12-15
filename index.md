@@ -57,7 +57,7 @@ Arduino 2 IDE (which adds debugging) [**was broken for me**](../static/Arduino2/
  &nbsp; [**Thorens TD 160 MK II**](ThorensTD126MKII/README) with SME Series III  
  &nbsp; [Windows audio](Windows/WinAudio.htm)  
   
-### [Cameras &amp; lenses (Canon)](../static/Canon/) &nbsp; [Sony A7 II](../static/A7II)  
+### [Cameras &amp; lenses (Canon)](../static/Canon/) &nbsp; [Sony A7 II](../static/A7II/index.html)  
 
 ### [Chromebook](ChromeBook/)
 
