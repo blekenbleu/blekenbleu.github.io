@@ -1,0 +1,192 @@
+<html><head>
+<link rel='stylesheet' type='text/css' href='../../static/my.css'>
+
+<title>Simulated shifters</title>
+</head>
+
+<body>
+<div align=center>
+<table class="my_table"><tr><td>
+<a href="index.htm#shift"><i>back</i></a><br>
+
+<dl>
+<dt><font color=#007700><b>shifters</b></font>
+<dd><details><summary><b>Thrustmaster TH8A shifter mods</b></summary>
+<h5 id=TH8A>$15 fixes</h5>
+<dl>
+<dt>Problems
+<dd>Compared to real cars, *LOTS* of missed shifts with a stock TH8A.<br>
+Although sturdy, TH8A throws are too long and resistance is too low.<ul>
+<li>On track in a real BMW, a lighter knob improves shift feedback.
+<li>Simply shortening shift levers can unacceptably increase effort<br> in some <i>real</i> cars, but works very well here.
+</ul>
+<dt>Project
+<dd>Probably available for less elsewhere,<br>
+ a pair of 2 inch cork balls from <a href=https://www.amazon.com/gp/product/B01312FOFO>Amazon</a><br>
+The TH8A has an M9x1.25 thread for shift knobs.<br>
+$20 buys a <a href="https://www.amazon.com/gp/product/B01312FOFO">fairly complete tap and die set</a><br>
+or $6.30 gets just a needed <a href="https://www.amazon.com/gp/product/B01312FOFO">10mm x 1.25 hex die</a><br>
+<details><summary><code>[click for lever shortening details]</code></summary> <ul>
+<li>   Unscrew the knob; fit a wrench on its flats to remove (and eventually replace) the lever<br>
+	<img width=640 src=image/wrench.jpg><br clear=all>  
+<li>   Screw an M10x1.25 die over existing threads, clamp shaft flats in a vice and cut another couple of inches of threads<br>
+	<img width=640 src=image/vice.jpg><br clear=all>  
+<li>   Cut an inch or so off the shaft<br>
+	<img width=640 src=image/cut.jpg><br clear=all>  
+<li>  Grind a half inch or so of new flats on shortened shaft end<br>
+<img width=640 src=image/flats.jpg><br clear=all>  
+<li> Using a 5/16 bit, drill about 1.5 inches into 2 inch cork ball and thread it onto the shortened shaft<br>
+	<img width=640 src=image/cork.jpg><br clear=all>
+<li> I may eventually shorten the shaft another 1/2 inch or so, but shifting is much improved<br>
+	<img width=640 src=image/grip.jpg><br clear=all>
+</ul> </details>
+</dl>
+
+Even with shorter shifts and <a href="https://nolitto3d.com/products/clixbeetle-pro">ClixBeetle's</a> stronger detents,<br>
+shifts were still occasionally missed,
+e.g. reverse, 6 vs 4, or 7 vs 5.<br>
+A custom 5-speed H-pattern shift plate was hacked from 6mm delrin:<br>
+<img src="image/delrin6x100mm.jpg"><br clear=all><br>
+Thrustmaster's 8-speed H-pattern plate was used as a pattern<br>
+to drill 3/8" holes at 5-speed and reverse shift locations,<br>
+appropriately connected using a scroll saw.<br>
+Delrin appreciably smoothed shifts,<br>
+and tweaking connecting slots eliminated missed shifts.</details>
+<img src="image/delrin5speed.jpg"><br clear=all><br>
+
+<dd><details><summary><b>DCD WRC Shifter</b></summary>
+<i id=DCD>Ordered Sep 16; delivered Oct 2.</i><br>
+Windows 10 recognized and set it up.<br>
+SimHub Controls and events Controller status<br>
+lists it as DCD_WRC_Shifter<br>
+and reports its inputs as B00 and B01<br>
+Lost motion is noted when slowly releasing pull,<br>
+which occurs neither for push nor rapid releases.<br>
+<br>
+Included were a stack of spacers, screwed together,<br>
+2 shifter paddles and a nice braided micro USB cable.<br>
+All screws thread thru polymer to metal nuts,<br>
+which are mostly recessed and captured in polymer,<br>
+except for 4 nuts that fasten wheel base flange to shifter body,<br>
+which protrude:<br>
+<img src="https://www.racedepartment.com/attachments/dcdnuts-jpg.507000/"><br clear=all>
+That was sorted for <a href="index.htm#DD">AccuForce and Ricmotech</a><br> when
+<a href="https://www.racedepartment.com/threads/any-other-interest-in-diy-t-slot-extrusion-8020-wheel-stands.204332/post-3404152">mounted</a>
+thru <a href="https://8020.net/40-8020.html">40-8020 T-slotted aluminum profile</a>,<br>
+by rubber gasket material already ordered.<br><br>
+
+<a name="Q1R">Another</a> spacing issue: between shifter body and clone Q1R lever:<br>
+
+<img width=560 src="https://www.racedepartment.com/attachments/q1r_wrc-jpg.508788/"><br clear=all><br>
+<img width=560 src=image/clearance.jpg><br clear=all>
+... addressed by bending the lever's tip inward a few mm.<br><br><ul>
+
+<li>DCD WRC paddles flex;&nbsp particularly the larger of 2
+<li>shifter body wobbled in the wheel base flange;&nbsp shimmed.
+<li>the micro-USB socket broke off its controller board;<br>
+held on by only solder and hot glue;<br>
+<img width=320 src="image/MEGA32U4.jpg"> &nbsp <img width=280 src="image/microUSB.jpg"><br clear=all>
+... before breaking off,
+the micro-USB cable connector<br> stuck straight up, unsupported.<br>
+That board could be shifted lower on its 3-D printed housing,<br>
+leaving room for a "well" to support the USB cable connector.<br>
+<li><a href="https://www.instagram.com/p/Ci7_awUN8x-/">newer DCD paddle shifters</a>
+use USB C<br> and a bolt to better anchor the shifter module,<br>
+but USB-C implementation was still vulnerable:<br>
+<img src="image/DCD_USB-C.jpg">
+<li>Rather than repair that board,<br> which consumes a USB port for only 2 switches,<br>
+add switch support to Arduino Blue Pill<br>
+<a href="https://github.com/blekenbleu/Arduino-Blue-Pill/tree/main/PWM_FullConfiguration">PWM_FullConfiguration sketch</a>
+and <a href="https://github.com/blekenbleu/Fake8">Fake8 SimHub plugin</a>,<br>
+converting debounced switch changes<br> from Arduino Blue Pill USB COM port<br> to corresponding SimHub property values,<br>
+then to <a href="https://github.com/blekenbleu/MIDIio">vJoy virtual switches</a>.
+</ul></details> &emsp; <img src=image/DCD.jpg><br><br>
+
+<dd><details><summary><b>Lebois SRT</b>
+6-speed H-box + reverse gear or Sequential 
+</summary>
+<a id=SRT href=https://www.youtube.com/watch?v=sYQW0u7lqEA>Lebois Racing WIP: SRT Gearbox clutch controlled! - YouTube</a>
+<br><img width=560 src=image/shifter-v5-scaled-768x467.jpg>
+<ul><li><a href=https://www.youtube.com/watch?v=fYWJK24rdGs>SRT Gearbox V10: presentation!</a>
+<li><a href=https://www.youtube.com/watch?v=FCxRAXjZLwY>H pattern DIY Gearbox SRT V10: Assembly video</a>
+<li><a href=https://lebois-racing.com/srt-gearbox-v10-documentation/>documentation</a>
+ - <a href=https://lebois-racing.fr/documentation-boite-de-vitesses-srt-v10/>French</a>
+<li><a href=https://lebois-racing-store.fr/en/produit/kit-impressions-3d-boite-de-vitesses-v10-srt-lebois-racing>3D-printed parts store</a> - <a href=https://lebois-racing.com/category/diy-srt-projects/>updates</a>
+<li><a href=https://lebois-racing.com/exclusive-files-for-pro-and-elite-patreons/>$5/mo Patreon</a> for STL files
+<br> &emsp; <a href=https://lebois-racing.com/exclusive-firmwares-for-pro-and-elite-patreons/>Exclusive firmwares</a>
+<li><a href=https://www.patreon.com/lebois_eng/posts/srt-v10-december-178021906>December 2026 Patreon update</a>
+<li><a href=https://www.facebook.com/TheLeboisRacing/>FaceBook</a>
+<li><a href=https://laurencedusoswa.com/lebois-racing-srt-v10-shifter-first-impressions/>Dusoswa V10 first impressions</a>
+<br>- clean and accurate H-pattern feel
+<pre>The Lebois Racing SRT V10 can offer an amazing H-pattern shift
+because of its real mechanical action and physical clutch lockout.
+It’s fundamentally a DIY project, however.
+The creator himself sent me three different versions,
+and each had some issues, so reliability concerns me.
+Assembly and configuration also require time,
+and I was less convinced by the sequential mode.
+It’s very interesting for a DIY enthusiast,
+but not my default recommendation.</pre>
+<li><a href=https://www.youtube.com/watch?v=fC5apkcd0DA>Sam &amp; Flo video</a>
+<li><a href=https://www.thingiverse.com/thing:7356191>E-clutch mod 3D insert</a>
+<li><a href=https://thegardengarage.com/products/p-hpr-haptic-motor-mod-for-srt-v10-handbrake-shifter-3d-printed>Haptic Motor
+3D Printed Mod</a>
+<li>For DIY builds, must (separately) acquire
+<br>- firmware and software (Patreon)
+<br>- STL files (Patreon) and PLA for 3D printing -or- buy plastic parts
+<br>- PCB only <a href=https://www.aliexpress.us/item/3256808566421752.html>bare V1.41 from AliExpress</a>
+<br>- <a href=https://www.aliexpress.us/item/3256807414242722.html><b>$216 parts kit from AliExpress with PCB V1.33</b></a>
+<li>PCB versions
+<br>- V1.4 PCB removes V1.3 D3 diode,<br>&emsp; which interfered with the eClutch servo
+<br>- <a href=https://lebois-racing.com/srt-gearbox-april-update/>V1.3 PCB</a>
+<details><summary>
+<a href=https://www.ebay.com/itm/840218657221>eBay</a> SRT V10 with V1.3 PCB</summary>
+<b>Lebois V10 sim racing shifter - DIY - NEEDS ADJUSTMENTS</b><br>
+<table><tr><td>
+item <a href=https://www.ebay.com/itm/840218657221>840218657221</a>
+<br>Used<br>
+<img width=300 src=image/SRTV10a.jpg><br>
+<img width=300 src=image/SRTV10c.jpg>
+</td><td>
+<img width=300 src=image/SRTV10b.jpg>
+</td></tr></table>
+<pre>
+Lebois Racing SRT V10 sim racing shifter with H-pattern (6 gears plus reverse)
+ and sequential modes. Includes several interchangeable tracks
+ for adjusting the shifting feel and resistance.
+
+The eClutch mod is installed and working.
+Setup or calibration in SimHub/Config Center may be needed on another PC.
+Lebois Racing instructions and software may require Patreon access,
+which is not included.
+
+Joystick mod parts are included but not installed :) 
+
+The shifter is sold with the disclosed mechanical issues!!
+If you are not good in DIY or you don't want to learn about the Lebois V10,
+don't buy it.
+But if you do, this shifter is great and highly adjustable to your liking
+</pre>
+</details>
+<li><a href="https://www.facebook.com/TheLeboisRacing/posts/pfbid0QV6DhDv2EP25iXsEunL6tXxPQCWJb48sBBazp6wY7jZS45WkmqFjBEPc4rNzwmAel">SRT V10 Config Center</a> - <a href="https://www.youtube.com/shorts/oKdP3a9lnfs">short video</a>
+<details><summary><b>SRT V10 Config Center &amp; SimHub</b>
+</summary><ul>
+<li>Unlike legacy SRT code,<br> Config Center stores configuration settings in the Arduino.
+<li>Setup Workflow for PCB v1.3+<ol>
+<li> Exit SimHub to unlock the Arduino COM port.
+<li> Flash v1.3 Firmware in Config Center Firmware tab,<br> first selecting PCB v1.3 and Arduino COM port
+<li>Configure Mods in Config Center: Calibrate eClutch<br> (unlocked/locked servo positions and preload)<br> or Button Plate directly inside Config Center tabs<br> rather than editing SimHub scripts.
+<li>Close Config Center and connect in SimHub.<br>
+ Under Arduino > My Hardware,<br> verify SRT V10 board is detected on its COM port<br>
+(disable automatic scanning for that COM port<br> in SimHub's Arduino settings)
+</ul></details><br>
+<li><a href=https://www.aliexpress.us/item/3256807435011280.html>quieter plug and play DS3216 servo replacement</a>
+</ul></details>
+<img src=image/SRTV10a.jpg>
+</dl>
+
+</td></tr><tr><td align=center>
+maintained by <a href="https://github.com/blekenbleu">blekenbleu</a><br>
+</td></tr></table></div>
+
+a/body></html>
