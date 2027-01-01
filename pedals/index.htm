@@ -72,7 +72,7 @@ since G-forces differ so much between street and many race cars.<br>
 <br>
 What follows is based on streetable BMWs with power steering and brakes,<br>
 minimal aero and enough mods for track fun, but far from full racing cars.<br>
-For example, neither brutally stiff brake pedals nor heavy steering effort.
+For example, neither <a href=brakes.htm>brutally stiff brake</a> nor heavy steering.
 </details></dl>
 
 <details><summary><b>Intro and Context</b></summary>
@@ -90,7 +90,7 @@ For example, neither brutally stiff brake pedals nor heavy steering effort.
 <li><a href=#hartens>harness tensioning</a>
 <li>wheel slip
 <li>traction loss
-<li>brake engagement and ABS
+<li id=BEH><a href=brakes.htm>brake engagement and haptics</a>
 <li>clutch engagement and autoclutch</ul>
 <li>visual (e.g. <a href=#hmd>VR</a>) with <a href=#VRC>controls</a>
 </ul>
@@ -566,15 +566,15 @@ These were eventually addressed for GTX 1080Ti<br> by reverting to Nvidia 456.55
 <h4 id=pedals> Problems</h4>
 Lacking inertial cues from braking velocity changes, sim racing seems harder (IMO) than real.<br>
 Although Logitech improved pedal <i>feel</i> with their G29, braking control remains problematic:,<ul>
-<li> signal to sim software is based on pedal movement distance, not pressure.<br>
-This can be largely corrected by controls within Assetto Corssa.
-<li> feedback, if any, for tires losing grip during braking comes thru the steering wheel,
-instead of the brake pedal.<br>
-Better feedback wants direct drive steering, load cell brake pedal and <a href="#SimHarness">active harness tensioning</a>.
+<li> braking signal to sim software is based on pedal movement distance, not pressure.<br>
+This can be largely compensated in Assetto Corsa setting.
+<li> feedback, if any, for tire grip loss during braking comes thru steering
+instead of brakes.<br>
+Better feedback wants <a href="#SimHarness">harness tensioning</a>, direct drive steering, brake pedal load cell and haptics.
 </ul>
 
-<h4>Project</h4>
-Brake simulation shortcomings can be mitigated by:<ul>
+<h4 id=G29brake>G29 brake project</h4>
+G29 brake shortcomings can be mitigated by:<ul>
 <li> replacing brake potentiometer with a <a href="https://imgur.com/gallery/gOjAf">load cell</a><ul>
 <li>That mod uses analog op amp, problematic with Logitech's brake curve, but fine with <a href="#analog">AccuForce</a>
 <li>instead of custom circuit board, use a cheap <b>INA333</b> (or AD623) low power rail-to-rail instrumentation amplifier module:<br>
